@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PaperBloom Workspace</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="PaperBloom home">
+          <img src="./assets/paperbloom-mark.svg" alt="" />
+          <span>
+            <strong>PaperBloom</strong>
+            <small>Paper to knowledge garden</small>
+          </span>
+        </a>
+
+        <nav class="nav-tabs" aria-label="Primary">
+          <button class="nav-tab active" type="button" data-section="workspace">Workspace</button>
+          <button class="nav-tab" type="button" data-section="library">Library</button>
+          <button class="nav-tab" type="button" data-section="review_queue">Review</button>
+          <button class="nav-tab" type="button" data-section="settings">Memory</button>
+        </nav>
+
+        <label class="upload-button" for="paperInput">
+          <span class="button-icon" aria-hidden="true">+</span>
+          <span>Upload PDF</span>
+        </label>
+        <input id="paperInput" class="visually-hidden" type="file" accept="application/pdf" />
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar left-rail" aria-label="Paper outline and filters">
+          <section class="paper-summary">
+            <p class="eyebrow">Current paper</p>
+            <h1 id="paperTitle">Action-Conditioned Latent World Models for Robot Planning</h1>
+            <p class="paper-meta" id="paperMeta">Demo paper · 9 pages · 14 cards · mastery 72%</p>
+          </section>
+
+          <div class="search-box">
+            <label for="cardSearch">Search cards</label>
+            <input id="cardSearch" type="search" placeholder="method, limitation, planning..." />
+          </div>
+
+          <section class="memory-fields">
+            <div class="section-heading">
+              <span>Save to folder</span>
+              <small>memory</small>
+            </div>
+            <label for="uploadFolder">Folder</label>
+            <input id="uploadFolder" type="text" value="Inbox" placeholder="World Models" />
+            <label for="uploadTags">Tags</label>
+            <input id="uploadTags" type="text" placeholder="robotics, survey, diffusion" />
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <span>Outline</span>
+              <small>section-aware</small>
+            </div>
+            <div class="outline-list" id="outlineList"></div>
+          </section>
+
+          <section>
+            <div class="section-heading">
+              <span>Card filters</span>
+              <small id="cardCount">0</small>
+            </div>
+            <div class="filter-list" id="filterList"></div>
+          </section>
+
+          <section class="pipeline">
+            <div class="section-heading">
+              <span>Pipeline</span>
+              <small id="pipelineState">ready</small>
+            </div>
+            <ol id="pipelineSteps">
+              <li class="done">PDF seed planted</li>
+              <li class="done">Parsing sections</li>
+              <li class="done">Extracting ideas</li>
+              <li class="done">Growing cards</li>
+              <li class="done">Building map</li>
+            </ol>
+          </section>
+        </aside>
+
+        <section class="main-stage" aria-label="Paper workspace">
+          <div class="stage-toolbar">
+            <div class="view-tabs" role="tablist" aria-label="Workspace views">
+              <button class="view-tab active" type="button" data-view="cards">Card Wall</button>
+              <button class="view-tab" type="button" data-view="map">Paper Map</button>
+              <button class="view-tab" type="button" data-view="timeline">Timeline</button>
+              <button class="view-tab" type="button" data-view="review">Review</button>
+              <button class="view-tab" type="button" data-view="compare">Compare</button>
+            </div>
+
+            <div class="mode-switch" aria-label="Depth mode">
+              <button class="mode-button active" type="button" data-mode="one">一句话</button>
+              <button class="mode-button" type="button" data-mode="three">三分钟</button>
+              <button class="mode-button" type="button" data-mode="ten">十分钟</button>
+              <button class="mode-button" type="button" data-mode="lab">组会</button>
+              <button class="mode-button" type="button" data-mode="critical">批判</button>
+            </div>
+          </div>
+
+          <div class="mode-output" id="modeOutput"></div>
+          <div class="stage-content" id="stageContent"></div>
+        </section>
+
+        <aside class="sidebar evidence-rail" aria-label="Evidence and notes">
+          <div class="section-heading">
+            <span>Evidence</span>
+            <small id="confidenceLabel">grounded</small>
+          </div>
+
+          <article class="evidence-card" id="evidencePanel"></article>
+
+          <section class="memory-panel">
+            <div class="section-heading">
+              <span>Paper memory</span>
+              <small id="memoryState">saved</small>
+            </div>
+            <label for="memoryFolder">Folder</label>
+            <input id="memoryFolder" type="text" value="Inbox" />
+            <label for="memoryStatus">Status</label>
+            <select id="memoryStatus">
+              <option value="to_review">To review</option>
+              <option value="reading">Reading</option>
+              <option value="reviewing">Reviewing</option>
+              <option value="mastered">Mastered</option>
+              <option value="archived">Archived</option>
+            </select>
+            <label for="memoryTags">Tags</label>
+            <input id="memoryTags" type="text" placeholder="world model, robotics" />
+            <button class="primary-action" id="saveMemoryButton" type="button">Save memory</button>
+          </section>
+
+          <section class="ask-panel">
+            <div class="section-heading">
+              <span>Ask this paper</span>
+              <small>grounded</small>
+            </div>
+            <textarea id="askInput" rows="4" placeholder="这篇论文和 DreamerV3 有什么区别？"></textarea>
+            <button class="primary-action" id="askButton" type="button">Ask with evidence</button>
+            <p class="ask-answer" id="askAnswer">回答会优先引用当前选中的卡片证据。</p>
+          </section>
+
+          <section class="notes-panel">
+            <div class="section-heading">
+              <span>My notes</span>
+              <small>local draft</small>
+            </div>
+            <textarea id="noteInput" rows="6">可以和 role-aware 3D flow / TraceForge pipeline 结合，用 object-centric latent 替代普通 image latent。</textarea>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

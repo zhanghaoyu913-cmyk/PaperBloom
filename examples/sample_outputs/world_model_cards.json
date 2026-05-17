@@ -1,0 +1,40 @@
+{
+  "paper_id": "paper_world_model_demo",
+  "cards": [
+    {
+      "card_id": "card_problem_action_effects",
+      "type": "problem",
+      "title": "Visual understanding is not enough for control",
+      "summary": "The paper targets the gap between recognizing observations and predicting how actions change future states.",
+      "evidence": [
+        {
+          "chunk_id": "chunk_intro_001",
+          "page_start": 1,
+          "page_end": 2,
+          "section": "Introduction",
+          "quote": "Visual models understand observations but often do not model how actions change the world."
+        }
+      ],
+      "tags": ["robot planning", "action effects"],
+      "confidence": 0.88
+    },
+    {
+      "card_id": "card_method_latent_dynamics",
+      "type": "method",
+      "title": "Action-conditioned latent dynamics",
+      "summary": "The method predicts future latent states from the current latent state and a candidate action.",
+      "evidence": [
+        {
+          "chunk_id": "chunk_method_001",
+          "page_start": 3,
+          "page_end": 5,
+          "section": "Method",
+          "quote": "The model encodes observations into latent states and predicts next latent states conditioned on actions."
+        }
+      ],
+      "tags": ["world model", "latent dynamics", "planning"],
+      "confidence": 0.91
+    }
+  ]
+}
+

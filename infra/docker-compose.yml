@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: ../apps
+      dockerfile: api/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://paperbloom:paperbloom@db:5432/paperbloom
+      - QDRANT_URL=http://qdrant:6333
+
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=paperbloom
+      - POSTGRES_PASSWORD=paperbloom
+      - POSTGRES_DB=paperbloom
+    ports:
+      - "5432:5432"
+
+  qdrant:
+    image: qdrant/qdrant
+    ports:
+      - "6333:6333"

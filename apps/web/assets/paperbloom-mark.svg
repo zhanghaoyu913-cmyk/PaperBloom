@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PaperBloom mark">
+  <rect x="8" y="9" width="36" height="46" rx="6" fill="#FFFFFF" stroke="#1E2A24" stroke-width="2"/>
+  <path d="M17 22H35" stroke="#1E2A24" stroke-width="2" stroke-linecap="round"/>
+  <path d="M17 30H31" stroke="#1E2A24" stroke-width="2" stroke-linecap="round"/>
+  <path d="M17 38H28" stroke="#1E2A24" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38 38C45.5 36.5 51.5 30.5 53 23C45.4 24.4 39.4 30.4 38 38Z" fill="#8CD7B1" stroke="#1E2A24" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M38 38C44 37 49 32 51 26" stroke="#1E2A24" stroke-width="2" stroke-linecap="round"/>
+  <path d="M36 42C41 41.5 45 45 45.5 50C40.5 50.5 36.5 47 36 42Z" fill="#F6C75A" stroke="#1E2A24" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+

@@ -1,0 +1,6 @@
+apps/api/data/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
